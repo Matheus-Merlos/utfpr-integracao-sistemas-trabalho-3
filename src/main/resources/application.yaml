@@ -19,8 +19,8 @@ spring:
     show-sql: true
 
   rabbitmq:
-    host:
-    username:
-    password:
-    port:
-    virtual-host:
+    host: ${RABBITMQ_HOST}
+    username: ${RABBITMQ_USERNAME}
+    password: ${RABBITMQ_PASSWORD}
+    port: ${RABBITMQ_PORT}
+    virtual-host: ${RABBITMQ_VHOST}
