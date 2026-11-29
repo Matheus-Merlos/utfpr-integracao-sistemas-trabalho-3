@@ -8,9 +8,9 @@ public record RegistrationRequestDto (
     String ra,
 
     @NotBlank(message = "Nome do Aluno Obrigatório.")
-    String name,
+    String nome,
 
     @NotBlank(message = "Curso da Matrícula Obrigatório.")
-    String course
+    String curso
 ) {
 }
