@@ -20,11 +20,8 @@ public class RegistrationController {
     private final RegistrationService registrationService;
 
     @PostMapping
-    public ResponseEntity<RegistrationResponseDto> save(@Valid @RequestBody RegistrationRequestDto requestDto) {
-        URI location = ServletUriComponentsBuilder
-                .fromCurrentRequest()
-                .path("/{id}")
-                .buildAndExpand(response.id())
-                .toUri();
+    public void save(@Valid @RequestBody RegistrationRequestDto requestDto) {
+
+        this.registrationService.publish(requestDto);
     }
 }
