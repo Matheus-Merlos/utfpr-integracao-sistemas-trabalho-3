@@ -31,5 +31,10 @@ public class RegistrationProducer {
     }
 
     public void sendRegistrationResult(RegistrationResponseDto responseDto) {
+        try {
+            rabbitTemplate.convertAndSend(RabbitMqConfig.EXCHANGE_NAME, this.resultRoutingKey, responseDto);
+        } catch (AmqpException e) {
+            throw new MessagingException("Erro ao enviar resultado de matrícula", e);
+        }
     }
 }
